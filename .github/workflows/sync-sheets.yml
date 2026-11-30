@@ -6,6 +6,9 @@ on:
       - main
     paths:
       - 'donnees.json'
+  schedule:
+    # Chaque lundi : nettoyage des vieilles affiches et mise à jour de evenements.html
+    - cron: '17 9 * * 1'
   workflow_dispatch:
 
 jobs:
@@ -60,6 +63,9 @@ jobs:
             exit 1
           fi
 
+      - name: Supprimer les affiches des événements passés
+        run: python3 nettoyer_affiches.py
+
       - name: Générer la page statique evenements.html
         run: python3 generer_statique.py
 
@@ -68,7 +74,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add evenements.html
-          git diff --staged --quiet || git commit -m "Mise à jour automatique evenements.html"
+          git add -A affiches
+          git diff --staged --quiet || git commit -m "Mise à jour automatique evenements.html et affiches"
           git push
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

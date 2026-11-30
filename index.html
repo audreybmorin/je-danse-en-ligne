@@ -307,6 +307,10 @@ const ORDRE_SAISONS = [
   'Automne 2027','Hiver 2028','Printemps 2028','Été 2028'
 ];
 
+// Une affiche hébergée sur le site (affiches/…) remplace l'URL source quand il n'y en a pas
+function estAffiche(url) { return /\/affiches\/[^/]+\.(jpe?g|png|webp)$/i.test(url || ''); }
+function libelleSource(url) { return estAffiche(url) ? 'Affiche' : 'Source'; }
+
 function fmtDate(d) {
   if (!d) return '';
   const [y,m,j] = d.split('-');
@@ -360,7 +364,7 @@ function carteSoiree(ev) {
     ${ev['Précisions'] ? `<div class="carte-precisions">${ev['Précisions']}</div>` : ''}
     ${ev['Lieu type'] ? `<span class="carte-badge ${ev['Lieu type']==='Extérieur'?'badge-exterieur':'badge-interieur'}">${ev['Lieu type']==='Extérieur'?'🌳 Extérieur':'🏠 Intérieur'}</span>` : ''}
     ${(ev['URL source']||ev['URL association']) ? `<div class="carte-liens">
-      ${ev['URL source'] ? `<a class="carte-lien" href="${ev['URL source']}" target="_blank" rel="noopener">Source</a>` : ''}
+      ${ev['URL source'] ? `<a class="carte-lien" href="${ev['URL source']}" target="_blank" rel="noopener">${libelleSource(ev['URL source'])}</a>` : ''}
       ${ev['URL association'] ? `<a class="carte-lien" href="${ev['URL association']}" target="_blank" rel="noopener">Association</a>` : ''}
     </div>` : ''}
   </div>`;
@@ -387,7 +391,7 @@ function carteCours(ev) {
     ${ev['Précisions'] ? `<div class="carte-precisions">${ev['Précisions']}</div>` : ''}
     ${ev['Lieu type'] ? `<span class="carte-badge ${ev['Lieu type']==='Extérieur'?'badge-exterieur':'badge-interieur'}">${ev['Lieu type']==='Extérieur'?'🌳 Extérieur':'🏠 Intérieur'}</span>` : ''}
     ${(ev['URL source']||ev['URL association']) ? `<div class="carte-liens">
-      ${ev['URL source'] ? `<a class="carte-lien" href="${ev['URL source']}" target="_blank" rel="noopener">Source</a>` : ''}
+      ${ev['URL source'] ? `<a class="carte-lien" href="${ev['URL source']}" target="_blank" rel="noopener">${libelleSource(ev['URL source'])}</a>` : ''}
       ${ev['URL association'] ? `<a class="carte-lien" href="${ev['URL association']}" target="_blank" rel="noopener">Association</a>` : ''}
     </div>` : ''}
   </div>`;
@@ -408,7 +412,7 @@ function listeSoiree(ev) {
     ${(periode||ev['Précisions']||ev['URL source']) ? `<div class="liste-detail">
       ${periode ? `<span>🗓 ${periode}</span>` : ''}
       ${ev['Précisions'] ? `<span>${ev['Précisions']}</span>` : ''}
-      ${ev['URL source'] ? `<a href="${ev['URL source']}" target="_blank" rel="noopener">Source</a>` : ''}
+      ${ev['URL source'] ? `<a href="${ev['URL source']}" target="_blank" rel="noopener">${libelleSource(ev['URL source'])}</a>` : ''}
     </div>` : ''}
   </div>`;
 }
@@ -428,7 +432,7 @@ function listeCours(ev) {
       ${periode ? `<span>🗓 ${periode}</span>` : ''}
       ${ev['Niveau'] ? `<span>🎓 ${ev['Niveau']}</span>` : ''}
       ${ev['Précisions'] ? `<span>${ev['Précisions']}</span>` : ''}
-      ${ev['URL source'] ? `<a href="${ev['URL source']}" target="_blank" rel="noopener">Source</a>` : ''}
+      ${ev['URL source'] ? `<a href="${ev['URL source']}" target="_blank" rel="noopener">${libelleSource(ev['URL source'])}</a>` : ''}
     </div>` : ''}
   </div>`;
 }
@@ -676,7 +680,7 @@ function genererJsonLd() {
           ev['Niveau'] ? `Niveau : ${ev['Niveau']}` : '',
           ev['Précisions'] || ''
         ].filter(Boolean).join('. '),
-        "image": [`${SITE}/favicon-192.png`],
+        "image": [estAffiche(ev['URL source']) ? ev['URL source'] : `${SITE}/favicon-192.png`],
         "startDate": hDebut ? `${debut}T${hDebut}` : debut,
         "endDate": hFin ? `${finJour}T${hFin}` : fin,
         "location": {

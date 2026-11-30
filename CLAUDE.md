@@ -11,6 +11,7 @@ Toutes les données sont dans `donnees.json`.
 - La page d'accueil (`index.html`) lit directement `donnees.json` ; le Google Sheet n'est qu'une copie.
 - Le workflow ne tourne que sur `main` : une branche de travail ne peut pas écraser le Google Sheet.
 - Après un push sur `main`, faire `git pull origin main` avant le push suivant (le bot ajoute un commit `evenements.html`).
+- Chaque lundi, le workflow tourne aussi automatiquement : il supprime les affiches des événements terminés depuis plus de 7 jours (`nettoyer_affiches.py`) et régénère `evenements.html`.
 
 ## Règle permanente : ajout d'un événement
 
@@ -20,6 +21,15 @@ Quand l'utilisatrice ou l'utilisateur envoie une affiche ou une info d'événeme
 2. Demander **seulement** ce qui manque d'essentiel (heure, prix, dates). Ne rien inventer.
 3. Valider le JSON, committer et pousser **directement sur `main`**.
 4. Confirmer en une seule phrase.
+
+### Affiches
+
+- Si l'entrée n'a **pas de site Web** (« URL source » vide ou lien Facebook), publier l'affiche et mettre son URL dans « URL source ». Si un site Web existe, le garder : il est toujours supérieur à l'affiche.
+- Préparer l'affiche avec `python3 preparer_affiche.py <image> <date-fin AAAA-MM-JJ> <nom-court>` (ex. `2026-12-31 grand-studio-reveillon`). Le script la réduit (1200 px de large max), retire ses métadonnées et l'enregistre dans `affiches/`. Il affiche l'URL à utiliser : `https://delmtl.ca/affiches/<date-fin>-<nom-court>.jpg`.
+- La date du nom de fichier est la **dernière** date de l'événement : l'affiche est supprimée automatiquement 7 jours après. Une affiche qui couvre plusieurs dates (calendrier) prend la dernière, et plusieurs entrées peuvent pointer vers la même affiche.
+- Publier l'affiche telle quelle, même avec des téléphones, courriels ou visages : les personnes ont accepté sa diffusion. Mais **ne jamais recopier** ces renseignements personnels dans les champs de `donnees.json`.
+- Sur le site, le lien s'affiche « Affiche » au lieu de « Source », et l'affiche sert d'image pour Google dans les données structurées.
+- Committer l'affiche avec `git add affiches/<fichier>`, dans le même commit que `donnees.json`.
 
 Communication : français du Québec, vouvoiement, termes épicènes, espace avant les deux points mais pas avant `!`, `?` ou `;`.
 
