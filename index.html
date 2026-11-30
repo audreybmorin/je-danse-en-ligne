@@ -641,45 +641,83 @@ function genererSemaine() {
 
 charger();
 
+function heureIso(h) {
+  // « 19h30 » → « 19:30:00 »
+  const m = (h || '').match(/^(\d{1,2})h(\d{2})?/);
+  return m ? `${m[1].padStart(2, '0')}:${m[2] || '00'}:00` : '';
+}
+
 function genererJsonLd() {
+  const SITE = "https://delmtl.ca";
   const events = toutesEntrees
     .filter(ev => ev['Date début'] && ev['Récurrent'] !== 'Oui')
     .map(ev => {
+      const nom = ev['Organisateur'] || ev['Lieu / Centre'] || 'Activité de danse en ligne';
+      const debut = ev['Date début'];
+      const fin = ev['Date fin'] || debut;
+      const hDebut = heureIso(ev['Heure début']);
+      const hFin = heureIso(ev['Heure fin']);
+      // Une soirée qui finit après minuit (ex. 17h00 à 3h00) se termine le lendemain
+      let finJour = fin;
+      if (hDebut && hFin && fin === debut && hFin < hDebut) {
+        const d = new Date(`${fin}T12:00:00`); d.setDate(d.getDate() + 1);
+        finJour = d.toISOString().slice(0, 10);
+      }
+      // Adresse « 6394 rue St-Hubert, Montréal » : la ville est la dernière partie
+      const parties = (ev['Adresse'] || '').split(',').map(x => x.trim()).filter(Boolean);
+      const ville = parties.length > 1 ? parties.pop().replace(/\s*\(.*\)\s*$/, '') : 'Montréal';
+      const urlEvenement = ev['URL source'] || SITE;
       const obj = {
         "@context": "https://schema.org",
         "@type": ev._type === 'cours' ? "EducationEvent" : "Event",
-        "name": ev['Organisateur'] || ev['Lieu / Centre'] || 'Activité de danse en ligne',
+        "name": nom,
         "description": [
           ev._type === 'cours' ? "Cours de danse en ligne sociale" : "Soirée de danse en ligne sociale",
           ev['Niveau'] ? `Niveau : ${ev['Niveau']}` : '',
           ev['Précisions'] || ''
         ].filter(Boolean).join('. '),
-        "startDate": `${ev['Date début']}${ev['Heure début'] ? 'T' + ev['Heure début'].replace('h',':') + ':00' : ''}`,
+        "image": [`${SITE}/favicon-192.png`],
+        "startDate": hDebut ? `${debut}T${hDebut}` : debut,
+        "endDate": hFin ? `${finJour}T${hFin}` : fin,
         "location": {
           "@type": "Place",
           "name": ev['Lieu / Centre'] || '',
           "address": {
             "@type": "PostalAddress",
-            "streetAddress": ev['Adresse'] || '',
-            "addressLocality": "Montréal",
+            "streetAddress": parties.join(', '),
+            "addressLocality": ville,
             "addressRegion": "Québec",
             "addressCountry": "CA"
           }
         },
         "organizer": {
-          "@type": "Person",
-          "name": ev['Organisateur'] || ev['Lieu / Centre'] || 'DELmtl'
+          "@type": ev['Association'] ? "Organization" : "Person",
+          "name": ev['Association'] || nom,
+          "url": ev['URL association'] || ev['URL source'] || SITE
         },
-        "url": ev['URL source'] || "https://delmtl.ca",
+        "performer": {
+          "@type": "Person",
+          "name": nom
+        },
+        "url": urlEvenement,
         "inLanguage": "fr-CA",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "eventStatus": "https://schema.org/EventScheduled"
       };
-      if (ev['Prix'] && ev['Prix'].toLowerCase() === 'gratuit') {
-        obj.isAccessibleForFree = true;
-        obj.offers = { "@type": "Offer", "price": "0", "priceCurrency": "CAD" };
+      // Prix : seulement s'il est connu (« Gratuit », « 15$ », « 75$ / 10 cours » → premier montant)
+      const prix = (ev['Prix'] || '').trim();
+      const montant = prix.match(/(\d+(?:[.,]\d+)?)\s*\$/);
+      if (/^gratuit/i.test(prix) || montant) {
+        const valeur = montant ? montant[1].replace(',', '.') : "0";
+        if (!montant) obj.isAccessibleForFree = true;
+        obj.offers = {
+          "@type": "Offer",
+          "price": valeur,
+          "priceCurrency": "CAD",
+          "availability": "https://schema.org/InStock",
+          "url": urlEvenement
+        };
       }
-      if (ev['Date fin']) obj.endDate = ev['Date fin'];
       return obj;
     });
 
