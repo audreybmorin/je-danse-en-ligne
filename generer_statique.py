@@ -22,6 +22,8 @@ def fmt_date(d):
         return d
 
 def est_actuel(ev):
+    # Sans date de fin, une activité récurrente (cours ou soirée hebdomadaire) est toujours en cours
+    if not ev.get('Date fin') and ev.get('Récurrent') != 'Non': return True
     fin = ev.get('Date fin') or ev.get('Date début')
     if not fin: return True
     try:

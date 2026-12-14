@@ -545,6 +545,8 @@ function parseDate(str) {
 }
 
 function estActuel(ev) {
+  // Sans date de fin, une activité récurrente (cours ou soirée hebdomadaire) est toujours en cours
+  if (!ev['Date fin'] && ev['Récurrent'] !== 'Non') return true;
   const fin = ev['Date fin'] || ev['Date début'];
   if (!fin) return true;
   const aujourd_hui = new Date(); aujourd_hui.setHours(0,0,0,0);
