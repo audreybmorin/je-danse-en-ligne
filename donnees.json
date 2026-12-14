@@ -1476,7 +1476,7 @@
       "Date début": "2026-09-18",
       "Date fin": "",
       "Prix": "12$",
-      "Précisions": "Les vendredis fous. Café et biscuits inclus.",
+      "Précisions": "Les vendredis fous. Café et biscuits inclus. Dernier vendredi fou avant les Fêtes : 11 décembre ; souper de Noël le vendredi 18 décembre.",
       "URL source": "https://www.symphonie-danse.com/cours-de-danse/",
       "URL association": "",
       "Saison": "Automne 2026",
@@ -2089,6 +2089,25 @@
       "URL association": "",
       "Saison": "Hiver 2027",
       "Lieu type": "Intérieur"
+    },
+    {
+      "Type": "Ponctuelle",
+      "Organisateur": "Ronald Lacoste",
+      "Association": "Symphonie-Danse",
+      "Lieu / Centre": "Sainte-Colette",
+      "Adresse": "11931 Bd Sainte-Colette, Montréal-Nord",
+      "Récurrent": "Non",
+      "Jour(s)": "Vendredi",
+      "Heure début": "",
+      "Heure fin": "",
+      "Date début": "2026-12-18",
+      "Date fin": "2026-12-18",
+      "Prix": "",
+      "Précisions": "Souper de Noël.",
+      "URL source": "https://www.symphonie-danse.com/cours-de-danse/",
+      "URL association": "",
+      "Saison": "Automne 2026",
+      "Lieu type": "Intérieur"
     }
   ],
   "cours": [
@@ -2680,7 +2699,7 @@
       "Date fin": "",
       "Prix": "12$",
       "Niveau": "",
-      "Précisions": "Café et biscuits inclus.",
+      "Précisions": "Café et biscuits inclus. Relâche des Fêtes après le 14 décembre ; de retour le lundi 11 janvier 2027.",
       "URL source": "https://www.symphonie-danse.com/cours-de-danse/",
       "URL association": "",
       "Saison": "Automne 2026",
