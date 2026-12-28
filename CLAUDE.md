@@ -37,6 +37,7 @@ Profils Facebook où paraissent des annonces d'activités (consultés par l'util
 
 - Marcel Thibault
 - Ghislaine Parent
+- Serge Fauteux
 
 Communication : français du Québec, vouvoiement, termes épicènes, espace avant les deux points mais pas avant `!`, `?` ou `;`.
 
