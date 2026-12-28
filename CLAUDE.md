@@ -31,6 +31,13 @@ Quand l'utilisatrice ou l'utilisateur envoie une affiche ou une info d'événeme
 - Sur le site, le lien s'affiche « Affiche » au lieu de « Source », et l'affiche sert d'image pour Google dans les données structurées.
 - Committer l'affiche avec `git add affiches/<fichier>`, dans le même commit que `donnees.json`.
 
+### Sources à surveiller
+
+Profils Facebook où paraissent des annonces d'activités (consultés par l'utilisatrice ou l'utilisateur ; Claude n'a pas accès à Facebook) :
+
+- Marcel Thibault
+- Ghislaine Parent
+
 Communication : français du Québec, vouvoiement, termes épicènes, espace avant les deux points mais pas avant `!`, `?` ou `;`.
 
 ### Format des entrées
