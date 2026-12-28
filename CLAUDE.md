@@ -38,6 +38,12 @@ Profils Facebook où paraissent des annonces d'activités (consultés par l'util
 - Marcel Thibault
 - Ghislaine Parent
 - Serge Fauteux
+- Ronald Lacoste
+- André Trépanier
+- École de danse Hélène Tremblay
+- Stéphane Beauchamp
+- Carmen Blain
+- Michel Bourré
 
 Communication : français du Québec, vouvoiement, termes épicènes, espace avant les deux points mais pas avant `!`, `?` ou `;`.
 
